@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diario de Tareas</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+    />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="app-icon">
+            <i class="ti ti-notebook"></i>
+          </div>
+          <div>
+            <p class="app-nombre">Diario</p>
+            <p class="app-sub">mis tareas</p>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <div class="nav-item activo" onclick="cambiarFiltro('pendientes')">
+            <i class="ti ti-clipboard-list"></i>
+            <span>Hoy</span>
+            <span class="nav-badge" id="badge-pendientes">0</span>
+          </div>
+          <div class="nav-item" onclick="cambiarFiltro('completadas')">
+            <i class="ti ti-circle-check"></i>
+            <span>Completadas</span>
+            <span class="nav-badge" id="badge-completadas">0</span>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="toggle-modo" id="toggleModo">
+            <i class="ti ti-moon"></i>
+            <span>Modo noche</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="main-header">
+          <h1 class="main-titulo">Tareas de hoy</h1>
+          <p class="main-fecha" id="fecha"></p>
+
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-numero" id="stat-pendientes">0</span>
+              <span class="stat-label">pendientes</span>
+            </div>
+            <div class="stat">
+              <span class="stat-numero" id="stat-completadas">0</span>
+              <span class="stat-label">completadas</span>
+            </div>
+            <div class="stat">
+              <span class="stat-numero" id="stat-progreso">0%</span>
+              <span class="stat-label">progreso</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-area">
+          <div class="input-grupo">
+            <input
+              type="text"
+              id="inputTarea"
+              placeholder="Escribí una nueva tarea..."
+            />
+            <textarea
+              id="inputDescripcion"
+              placeholder="Descripción breve (opcional)..."
+              rows="2"
+            ></textarea>
+          </div>
+          <select id="selectPrioridad">
+            <option value="media" disabled selected>Prioridad</option>
+            <option value="alta">🔴 Alta</option>
+            <option value="media">🟡 Media</option>
+            <option value="baja">🟢 Baja</option>
+          </select>
+          <button id="botonAgregar">
+            <i class="ti ti-plus"></i>
+            Agregar
+          </button>
+        </div>
+
+        <div class="lista-tareas" id="listaTareas"></div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
